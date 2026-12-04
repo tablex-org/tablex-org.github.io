@@ -226,7 +226,7 @@ tablex can import connections from DBeaver, DataGrip, Navicat and DBX.
    | DBeaver | The DBeaver workspace folder, or its `data-sources.json`. |
    | DataGrip | `dataSources.xml` in the project's `.idea` folder, or the project folder. |
 
-4. tablex lists the connections it found. Clear the ones you do not want, or use **Select all** and **Select none**. Types tablex does not support (for example Oracle) are listed but cannot be selected. The list shows which connections come with an SSH tunnel.
+4. tablex lists the connections it found. Clear the ones you do not want, or use **Select all** and **Select none**. Types tablex does not support (for example DB2) are listed but cannot be selected. The list shows which connections come with an SSH tunnel.
 5. Confirm. tablex saves the selected connections, and says how many it imported, how many it skipped, and how many were already saved.
 
 Nothing is saved before you confirm. If you cancel at any step, nothing changes.

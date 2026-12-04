@@ -2,7 +2,7 @@
 
 tablex is a database client for macOS, Linux and Windows. It is written in Rust and built for speed: results travel from the driver to the grid as Apache Arrow, and the grid is virtualized, so it only draws the rows in view.
 
-These pages describe tablex 0.1.11.
+These pages describe tablex 0.1.11. What each later version added is in its [release notes](https://github.com/tablex-org/tablex/releases).
 
 ## Databases
 
@@ -11,10 +11,15 @@ tablex connects to:
 - PostgreSQL
 - MySQL
 - MariaDB
+- SQL Server
+- Oracle
 - SQLite
+- DuckDB
 - MongoDB
 - Redis
 - ClickHouse
+
+**New Connection** also has entries for servers that speak one of these protocols, with their port, user and database filled in: TiDB, YugabyteDB, CockroachDB, Dolt, TimescaleDB, Valkey, Dragonfly, KeyDB and FerretDB.
 
 Each database has its own driver. Drivers are not part of the app download. You install the ones you need from **Driver Manager**, inside the app. See [Drivers](drivers.md).
 
