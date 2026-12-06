@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-db6c7ab7.js";
+            window.path_to_searchindex_js = "searchindex-15a6c4e3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -191,7 +191,15 @@
 <li>Redis</li>
 <li>ClickHouse</li>
 </ul>
-<p><strong>New Connection</strong> also has entries for servers that speak one of these protocols, with their port, user and database filled in: TiDB, YugabyteDB, CockroachDB, Dolt, TimescaleDB, Valkey, Dragonfly, KeyDB and FerretDB.</p>
+<p><strong>New Connection</strong> also has entries for servers and cloud services that speak one of these protocols, with their port, user and database filled in, and TLS turned on where the service takes only TLS connections:</p>
+<ul>
+<li>PostgreSQL protocol: Neon, Supabase, Amazon Redshift, Materialize, QuestDB, YugabyteDB, CockroachDB and TimescaleDB</li>
+<li>MySQL protocol: SingleStore, PlanetScale, StarRocks, Apache Doris, TiDB and Dolt</li>
+<li>SQL Server protocol: Azure SQL Database</li>
+<li>Redis protocol: Amazon ElastiCache, Amazon MemoryDB, Valkey, Dragonfly and KeyDB</li>
+<li>MongoDB protocol: FerretDB</li>
+</ul>
+<p>What a server does not have is turned off instead of showing an error: for example, Amazon Redshift has no process list, and Materialize and QuestDB list tables, views and their columns only.</p>
 <p>Each database has its own driver. Drivers are not part of the app download. You install the ones you need from <strong>Driver Manager</strong>, inside the app. See <a href="drivers.html">Drivers</a>.</p>
 <h2 id="what-you-can-do"><a class="header" href="#what-you-can-do">What you can do</a></h2>
 <ul>

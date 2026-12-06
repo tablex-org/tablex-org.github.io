@@ -19,7 +19,15 @@ tablex connects to:
 - Redis
 - ClickHouse
 
-**New Connection** also has entries for servers that speak one of these protocols, with their port, user and database filled in: TiDB, YugabyteDB, CockroachDB, Dolt, TimescaleDB, Valkey, Dragonfly, KeyDB and FerretDB.
+**New Connection** also has entries for servers and cloud services that speak one of these protocols, with their port, user and database filled in, and TLS turned on where the service takes only TLS connections:
+
+- PostgreSQL protocol: Neon, Supabase, Amazon Redshift, Materialize, QuestDB, YugabyteDB, CockroachDB and TimescaleDB
+- MySQL protocol: SingleStore, PlanetScale, StarRocks, Apache Doris, TiDB and Dolt
+- SQL Server protocol: Azure SQL Database
+- Redis protocol: Amazon ElastiCache, Amazon MemoryDB, Valkey, Dragonfly and KeyDB
+- MongoDB protocol: FerretDB
+
+What a server does not have is turned off instead of showing an error: for example, Amazon Redshift has no process list, and Materialize and QuestDB list tables, views and their columns only.
 
 Each database has its own driver. Drivers are not part of the app download. You install the ones you need from **Driver Manager**, inside the app. See [Drivers](drivers.md).
 

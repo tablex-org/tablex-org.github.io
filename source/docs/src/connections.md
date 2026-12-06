@@ -4,7 +4,7 @@
 
 1. Install the driver for your database first. See [Drivers](drivers.md). If you skip this, tablex offers to install it when you need it.
 2. Click **New Connection** in the title bar, or choose **File → New Connection**.
-3. Choose the type of database. The picker groups the types (**Relational**, **Analytics**, **Lightweight**, **Docs/Cache/Search**). You can search, and switch between a grid and a list. Double-click a type, or select it and click **Next**.
+3. Choose the type of database. The picker groups the types (**Relational**, **Analytics**, **Lightweight**, **Docs/Cache/Search**, **Time series**). You can search, and switch between a grid and a list. Double-click a type, or select it and click **Next**.
 4. Fill in the fields. They are listed below for each database.
 5. Click **Test**. tablex tries to connect and says **Connected in** some milliseconds, or shows the error.
 6. Click **Save**.
