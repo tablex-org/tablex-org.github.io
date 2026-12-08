@@ -49,6 +49,14 @@ These databases also have the **TLS/SSL** tab. See [SSL and TLS options](#ssl-an
 
 Redis has no **TLS/SSL** tab. This checkbox is its TLS setting.
 
+**Mode** picks how tablex reaches the server (Redis and Valkey):
+
+- **Standalone**: one server, as above.
+- **Sentinel**: Host and Port name the first Sentinel, **Other Sentinels** the rest (`host:port`, separated by commas). **Master name** is the name the Sentinels watch. If the Sentinels have a login of their own, fill in **Sentinel user** and **Sentinel password**; the password is saved with the connection's other passwords. After a failover, the next call reaches the new master.
+- **Cluster**: Host and Port name one node, **Other seed nodes** more of them. A cluster has database 0 only. The sidebar scans every master, a key's commands go to the node that holds it, and the Process List, Server Dashboard and Slowlog read every master, with a **Node** column.
+
+The port follows the mode (26379 for Sentinel, 6379 otherwise) until you type one. TLS covers every node. Sentinel and Cluster connections cannot go through an SSH tunnel or a proxy, because the nodes give each other their own addresses. They need the Redis driver 0.1.5 or later: update it in **Driver Manager**.
+
 ### ClickHouse
 
 - **Use HTTPS (TLS)**: connect over HTTPS. If the port is empty, or still one of the defaults, it changes between `8123` (plain) and `8443` (HTTPS) with the checkbox. A port you typed yourself is kept.
@@ -226,7 +234,7 @@ tablex can import connections from DBeaver, DataGrip, Navicat and DBX.
    | DBeaver | The DBeaver workspace folder, or its `data-sources.json`. |
    | DataGrip | `dataSources.xml` in the project's `.idea` folder, or the project folder. |
 
-4. tablex lists the connections it found. Clear the ones you do not want, or use **Select all** and **Select none**. Types tablex does not support (for example DB2) are listed but cannot be selected. The list shows which connections come with an SSH tunnel.
+4. tablex lists the connections it found. Clear the ones you do not want, or use **Select all** and **Select none**. Types tablex does not support (for example Firebird) are listed but cannot be selected. The list shows which connections come with an SSH tunnel.
 5. Confirm. tablex saves the selected connections, and says how many it imported, how many it skipped, and how many were already saved.
 
 Nothing is saved before you confirm. If you cancel at any step, nothing changes.

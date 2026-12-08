@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-15a6c4e3.js";
+            window.path_to_searchindex_js = "searchindex-ea960ab6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -219,6 +219,13 @@
 <li><strong>Use TLS (rediss://)</strong>: connect with TLS.</li>
 </ul>
 <p>Redis has no <strong>TLS/SSL</strong> tab. This checkbox is its TLS setting.</p>
+<p><strong>Mode</strong> picks how tablex reaches the server (Redis and Valkey):</p>
+<ul>
+<li><strong>Standalone</strong>: one server, as above.</li>
+<li><strong>Sentinel</strong>: Host and Port name the first Sentinel, <strong>Other Sentinels</strong> the rest (<code>host:port</code>, separated by commas). <strong>Master name</strong> is the name the Sentinels watch. If the Sentinels have a login of their own, fill in <strong>Sentinel user</strong> and <strong>Sentinel password</strong>; the password is saved with the connection’s other passwords. After a failover, the next call reaches the new master.</li>
+<li><strong>Cluster</strong>: Host and Port name one node, <strong>Other seed nodes</strong> more of them. A cluster has database 0 only. The sidebar scans every master, a key’s commands go to the node that holds it, and the Process List, Server Dashboard and Slowlog read every master, with a <strong>Node</strong> column.</li>
+</ul>
+<p>The port follows the mode (26379 for Sentinel, 6379 otherwise) until you type one. TLS covers every node. Sentinel and Cluster connections cannot go through an SSH tunnel or a proxy, because the nodes give each other their own addresses. They need the Redis driver 0.1.5 or later: update it in <strong>Driver Manager</strong>.</p>
 <h3 id="clickhouse"><a class="header" href="#clickhouse">ClickHouse</a></h3>
 <ul>
 <li><strong>Use HTTPS (TLS)</strong>: connect over HTTPS. If the port is empty, or still one of the defaults, it changes between <code>8123</code> (plain) and <code>8443</code> (HTTPS) with the checkbox. A port you typed yourself is kept.</li>
@@ -402,7 +409,7 @@
 </div>
 </li>
 <li>
-<p>tablex lists the connections it found. Clear the ones you do not want, or use <strong>Select all</strong> and <strong>Select none</strong>. Types tablex does not support (for example DB2) are listed but cannot be selected. The list shows which connections come with an SSH tunnel.</p>
+<p>tablex lists the connections it found. Clear the ones you do not want, or use <strong>Select all</strong> and <strong>Select none</strong>. Types tablex does not support (for example Firebird) are listed but cannot be selected. The list shows which connections come with an SSH tunnel.</p>
 </li>
 <li>
 <p>Confirm. tablex saves the selected connections, and says how many it imported, how many it skipped, and how many were already saved.</p>

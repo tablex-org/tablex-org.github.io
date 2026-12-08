@@ -6,26 +6,42 @@ These pages describe tablex 0.1.11. What each later version added is in its [rel
 
 ## Databases
 
-tablex connects to:
+tablex connects to 32 databases and services through 11 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
 
-- PostgreSQL
-- MySQL
-- MariaDB
-- SQL Server
-- Oracle
-- SQLite
-- DuckDB
-- MongoDB
-- Redis
-- ClickHouse
-
-**New Connection** also has entries for servers and cloud services that speak one of these protocols, with their port, user and database filled in, and TLS turned on where the service takes only TLS connections:
-
-- PostgreSQL protocol: Neon, Supabase, Amazon Redshift, Materialize, QuestDB, YugabyteDB, CockroachDB and TimescaleDB
-- MySQL protocol: SingleStore, PlanetScale, StarRocks, Apache Doris, TiDB and Dolt
-- SQL Server protocol: Azure SQL Database
-- Redis protocol: Amazon ElastiCache, Amazon MemoryDB, Valkey, Dragonfly and KeyDB
-- MongoDB protocol: FerretDB
+| Category | Database | Driver |
+|---|---|---|
+| Relational | PostgreSQL | PostgreSQL |
+|  | MySQL | MySQL |
+|  | MariaDB | MariaDB |
+|  | SQL Server | SQL Server |
+|  | Oracle | Oracle |
+|  | IBM Db2 | IBM Db2 |
+|  | CockroachDB | PostgreSQL |
+|  | YugabyteDB | PostgreSQL |
+|  | Neon | PostgreSQL |
+|  | Supabase | PostgreSQL |
+|  | TiDB | MySQL |
+|  | SingleStore | MySQL |
+|  | PlanetScale | MySQL |
+|  | Dolt | MySQL |
+|  | Azure SQL Database | SQL Server |
+| Analytics | ClickHouse | ClickHouse |
+|  | DuckDB | DuckDB |
+|  | Amazon Redshift | PostgreSQL |
+|  | Materialize | PostgreSQL |
+|  | StarRocks | MySQL |
+|  | Apache Doris | MySQL |
+| Time series | TimescaleDB | PostgreSQL |
+|  | QuestDB | PostgreSQL |
+| Embedded | SQLite | SQLite |
+| Document | MongoDB | MongoDB |
+|  | FerretDB | MongoDB |
+| Key-value | Redis (single server, Sentinel, Cluster) | Redis |
+|  | Valkey | Redis |
+|  | Dragonfly | Redis |
+|  | KeyDB | Redis |
+|  | Amazon ElastiCache | Redis |
+|  | Amazon MemoryDB | Redis |
 
 What a server does not have is turned off instead of showing an error: for example, Amazon Redshift has no process list, and Materialize and QuestDB list tables, views and their columns only.
 
@@ -50,7 +66,7 @@ The Linux and Windows builds are previews. They do not update themselves: tablex
 
 On Linux and Windows, use Ctrl where these pages say ⌘. For example, ⌘K is Ctrl+K.
 
-tablex is free and open source under the AGPL-3.0 licence.
+tablex is free and open source under the Apache-2.0 licence (0.1.18 and earlier: AGPL-3.0).
 
 ## Links
 

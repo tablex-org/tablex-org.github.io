@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-15a6c4e3.js";
+            window.path_to_searchindex_js = "searchindex-ea960ab6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -178,27 +178,48 @@
 <p>tablex is a database client for macOS, Linux and Windows. It is written in Rust and built for speed: results travel from the driver to the grid as Apache Arrow, and the grid is virtualized, so it only draws the rows in view.</p>
 <p>These pages describe tablex 0.1.11. What each later version added is in its <a href="https://github.com/tablex-org/tablex/releases">release notes</a>.</p>
 <h2 id="databases"><a class="header" href="#databases">Databases</a></h2>
-<p>tablex connects to:</p>
-<ul>
-<li>PostgreSQL</li>
-<li>MySQL</li>
-<li>MariaDB</li>
-<li>SQL Server</li>
-<li>Oracle</li>
-<li>SQLite</li>
-<li>DuckDB</li>
-<li>MongoDB</li>
-<li>Redis</li>
-<li>ClickHouse</li>
-</ul>
-<p><strong>New Connection</strong> also has entries for servers and cloud services that speak one of these protocols, with their port, user and database filled in, and TLS turned on where the service takes only TLS connections:</p>
-<ul>
-<li>PostgreSQL protocol: Neon, Supabase, Amazon Redshift, Materialize, QuestDB, YugabyteDB, CockroachDB and TimescaleDB</li>
-<li>MySQL protocol: SingleStore, PlanetScale, StarRocks, Apache Doris, TiDB and Dolt</li>
-<li>SQL Server protocol: Azure SQL Database</li>
-<li>Redis protocol: Amazon ElastiCache, Amazon MemoryDB, Valkey, Dragonfly and KeyDB</li>
-<li>MongoDB protocol: FerretDB</li>
-</ul>
+<p>tablex connects to 32 databases and services through 11 drivers. A database that speaks another one’s protocol uses that driver: <strong>New Connection</strong> has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Category</th><th>Database</th><th>Driver</th></tr>
+</thead>
+<tbody>
+<tr><td>Relational</td><td>PostgreSQL</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>MySQL</td><td>MySQL</td></tr>
+<tr><td></td><td>MariaDB</td><td>MariaDB</td></tr>
+<tr><td></td><td>SQL Server</td><td>SQL Server</td></tr>
+<tr><td></td><td>Oracle</td><td>Oracle</td></tr>
+<tr><td></td><td>IBM Db2</td><td>IBM Db2</td></tr>
+<tr><td></td><td>CockroachDB</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>YugabyteDB</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>Neon</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>Supabase</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>TiDB</td><td>MySQL</td></tr>
+<tr><td></td><td>SingleStore</td><td>MySQL</td></tr>
+<tr><td></td><td>PlanetScale</td><td>MySQL</td></tr>
+<tr><td></td><td>Dolt</td><td>MySQL</td></tr>
+<tr><td></td><td>Azure SQL Database</td><td>SQL Server</td></tr>
+<tr><td>Analytics</td><td>ClickHouse</td><td>ClickHouse</td></tr>
+<tr><td></td><td>DuckDB</td><td>DuckDB</td></tr>
+<tr><td></td><td>Amazon Redshift</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>Materialize</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>StarRocks</td><td>MySQL</td></tr>
+<tr><td></td><td>Apache Doris</td><td>MySQL</td></tr>
+<tr><td>Time series</td><td>TimescaleDB</td><td>PostgreSQL</td></tr>
+<tr><td></td><td>QuestDB</td><td>PostgreSQL</td></tr>
+<tr><td>Embedded</td><td>SQLite</td><td>SQLite</td></tr>
+<tr><td>Document</td><td>MongoDB</td><td>MongoDB</td></tr>
+<tr><td></td><td>FerretDB</td><td>MongoDB</td></tr>
+<tr><td>Key-value</td><td>Redis (single server, Sentinel, Cluster)</td><td>Redis</td></tr>
+<tr><td></td><td>Valkey</td><td>Redis</td></tr>
+<tr><td></td><td>Dragonfly</td><td>Redis</td></tr>
+<tr><td></td><td>KeyDB</td><td>Redis</td></tr>
+<tr><td></td><td>Amazon ElastiCache</td><td>Redis</td></tr>
+<tr><td></td><td>Amazon MemoryDB</td><td>Redis</td></tr>
+</tbody>
+</table>
+</div>
 <p>What a server does not have is turned off instead of showing an error: for example, Amazon Redshift has no process list, and Materialize and QuestDB list tables, views and their columns only.</p>
 <p>Each database has its own driver. Drivers are not part of the app download. You install the ones you need from <strong>Driver Manager</strong>, inside the app. See <a href="drivers.html">Drivers</a>.</p>
 <h2 id="what-you-can-do"><a class="header" href="#what-you-can-do">What you can do</a></h2>
@@ -218,7 +239,7 @@
 </ul>
 <p>The Linux and Windows builds are previews. They do not update themselves: tablex tells you about a new release and opens its page. See <a href="install.html">Install and first launch</a>.</p>
 <p>On Linux and Windows, use Ctrl where these pages say ⌘. For example, ⌘K is Ctrl+K.</p>
-<p>tablex is free and open source under the AGPL-3.0 licence.</p>
+<p>tablex is free and open source under the Apache-2.0 licence (0.1.18 and earlier: AGPL-3.0).</p>
 <h2 id="links"><a class="header" href="#links">Links</a></h2>
 <ul>
 <li><a href="https://github.com/tablex-org/tablex/releases/latest">Download the latest release</a></li>
