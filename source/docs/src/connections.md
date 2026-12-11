@@ -67,6 +67,13 @@ The port follows the mode (26379 for Sentinel, 6379 otherwise) until you type on
 
 ClickHouse has no **TLS/SSL** tab.
 
+### Firebird
+
+- **Database**: the database's path on the server (for example `/var/lib/firebird/data/app.fdb`) or an alias from the server's `databases.conf`. The port defaults to `3050`.
+- **Wire encryption**: **Enabled** (the default) encrypts when the server can, **Required** refuses a server that cannot, **Disabled** logs in without it. tablex speaks the Arc4, ChaCha and ChaCha64 plugins itself: no Firebird client library is needed.
+- Firebird 3, 4 and 5 are supported. Scripts may use `SET TERM` and PSQL blocks (`EXECUTE BLOCK`, procedures and triggers); a block runs as one statement.
+- **Backup** and **Restore** use `gbak`, Firebird's own tool, which has to be installed on the computer that runs tablex. tablex looks for it on your `PATH` and in the usual install folders; **Settings** can name it. The password is given to `gbak` in a private file for the run only, never on its command line.
+
 ### SQLite
 
 SQLite has a **File Path** field instead of host, port and password. Type the path, or click the folder button (**Choose a database file**). SQLite has no **TLS/SSL** or **Tunnel / Proxy** tab.
@@ -83,6 +90,7 @@ Paste the URL into **URL**, then click the link button. These schemes are accept
 | MongoDB | `mongodb://`, `mongodb+srv://` |
 | Redis | `redis://`, `rediss://` |
 | ClickHouse | `clickhouse://`, `http://`, `https://` |
+| Firebird | `firebird://` |
 
 If the scheme does not match the type you chose, tablex says so and shows the one it expects. For example: `postgresql://user:password@host:5432/database`.
 

@@ -6,7 +6,7 @@ These pages describe tablex 0.1.11. What each later version added is in its [rel
 
 ## Databases
 
-tablex connects to 32 databases and services through 11 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
+tablex connects to 36 databases and services through 12 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
 
 | Category | Database | Driver |
 |---|---|---|
@@ -16,6 +16,7 @@ tablex connects to 32 databases and services through 11 drivers. A database that
 |  | SQL Server | SQL Server |
 |  | Oracle | Oracle |
 |  | IBM Db2 | IBM Db2 |
+|  | Firebird (3, 4 and 5) | Firebird |
 |  | CockroachDB | PostgreSQL |
 |  | YugabyteDB | PostgreSQL |
 |  | Neon | PostgreSQL |
@@ -24,6 +25,7 @@ tablex connects to 32 databases and services through 11 drivers. A database that
 |  | SingleStore | MySQL |
 |  | PlanetScale | MySQL |
 |  | Dolt | MySQL |
+|  | OceanBase | MySQL |
 |  | Azure SQL Database | SQL Server |
 | Analytics | ClickHouse | ClickHouse |
 |  | DuckDB | DuckDB |
@@ -31,9 +33,11 @@ tablex connects to 32 databases and services through 11 drivers. A database that
 |  | Materialize | PostgreSQL |
 |  | StarRocks | MySQL |
 |  | Apache Doris | MySQL |
+|  | Databend | MySQL |
 | Time series | TimescaleDB | PostgreSQL |
 |  | QuestDB | PostgreSQL |
 | Embedded | SQLite | SQLite |
+|  | PGlite | PostgreSQL |
 | Document | MongoDB | MongoDB |
 |  | FerretDB | MongoDB |
 | Key-value | Redis (single server, Sentinel, Cluster) | Redis |
@@ -52,6 +56,7 @@ Each database has its own driver. Drivers are not part of the app download. You 
 - Keep your connections in a tree, with folders, search, SSH tunnels, and import from other database tools.
 - Browse and edit data in a grid. Edits wait as staged changes until you apply them.
 - Write SQL and MongoDB scripts in editors with completion, query history and saved scripts.
+- Use the app in English, Vietnamese or Simplified Chinese (简体中文).
 - Work in tabs and split panes, use the command palette, and draw table and database diagrams.
 - Ask an [AI assistant](assistant.md) about your schema and data. It only sees what you allow for each connection, and it asks before it changes anything.
 - Let other AI tools use your saved connections through [tablex-mcp](tablex-mcp.md).

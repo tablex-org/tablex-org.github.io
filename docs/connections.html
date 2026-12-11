@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-ea960ab6.js";
+            window.path_to_searchindex_js = "searchindex-6faf94ae.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -235,6 +235,13 @@
 <li><strong>Settings</strong>: ClickHouse settings, for example <code>max_execution_time=30&amp;async_insert=1</code>.</li>
 </ul>
 <p>ClickHouse has no <strong>TLS/SSL</strong> tab.</p>
+<h3 id="firebird"><a class="header" href="#firebird">Firebird</a></h3>
+<ul>
+<li><strong>Database</strong>: the database’s path on the server (for example <code>/var/lib/firebird/data/app.fdb</code>) or an alias from the server’s <code>databases.conf</code>. The port defaults to <code>3050</code>.</li>
+<li><strong>Wire encryption</strong>: <strong>Enabled</strong> (the default) encrypts when the server can, <strong>Required</strong> refuses a server that cannot, <strong>Disabled</strong> logs in without it. tablex speaks the Arc4, ChaCha and ChaCha64 plugins itself: no Firebird client library is needed.</li>
+<li>Firebird 3, 4 and 5 are supported. Scripts may use <code>SET TERM</code> and PSQL blocks (<code>EXECUTE BLOCK</code>, procedures and triggers); a block runs as one statement.</li>
+<li><strong>Backup</strong> and <strong>Restore</strong> use <code>gbak</code>, Firebird’s own tool, which has to be installed on the computer that runs tablex. tablex looks for it on your <code>PATH</code> and in the usual install folders; <strong>Settings</strong> can name it. The password is given to <code>gbak</code> in a private file for the run only, never on its command line.</li>
+</ul>
 <h3 id="sqlite"><a class="header" href="#sqlite">SQLite</a></h3>
 <p>SQLite has a <strong>File Path</strong> field instead of host, port and password. Type the path, or click the folder button (<strong>Choose a database file</strong>). SQLite has no <strong>TLS/SSL</strong> or <strong>Tunnel / Proxy</strong> tab.</p>
 <h3 id="paste-a-url"><a class="header" href="#paste-a-url">Paste a URL</a></h3>
@@ -251,6 +258,7 @@
 <tr><td>MongoDB</td><td><code>mongodb://</code>, <code>mongodb+srv://</code></td></tr>
 <tr><td>Redis</td><td><code>redis://</code>, <code>rediss://</code></td></tr>
 <tr><td>ClickHouse</td><td><code>clickhouse://</code>, <code>http://</code>, <code>https://</code></td></tr>
+<tr><td>Firebird</td><td><code>firebird://</code></td></tr>
 </tbody>
 </table>
 </div>
