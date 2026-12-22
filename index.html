@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tablex — a fast, native, cross-platform database client built in Rust</title>
 <meta name="description" content="tablex is a fast, native, cross-platform database client built in Rust, for macOS, Linux and Windows. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch and more in one app, with an AI assistant. Free and open source.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f0f12">
+<script>
+// The theme picked here before, else that of the system. Set before the page is drawn, so nothing flashes.
+(function () {
+  var theme;
+  try { theme = localStorage.getItem("tablex-site-theme"); } catch (e) {}
+  if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -40,8 +49,31 @@
     --muted: #9a9aa6;
     --line: #2c2c34;
     --accent: #5b6cff;
+    --hover: #18181d;
+    --hover-line: #4a4a56;
+    --dot: #44444f;
+    --dot-hover: #6a6a78;
+    --faint: #7c7c88;
+    --panel: #16161a;
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
     /* Grows with the height of the screen, and never gets small on a laptop. */
     --shot: min(100%, max(740px, calc((100vh - 390px) * 1.58)));
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff;
+    --text: #1b1b21;
+    --muted: #55555f;
+    --line: #d5d5dd;
+    --accent: #4453e6;
+    --hover: #f4f4f7;
+    --hover-line: #b4b4c0;
+    --dot: #c6c6d0;
+    --dot-hover: #9a9aa8;
+    --faint: #6f6f7a;
+    --panel: #ffffff;
+    --shadow: 0 24px 60px rgba(30, 30, 60, 0.16);
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -80,8 +112,8 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-    background: #16161a;
+    box-shadow: var(--shadow);
+    background: var(--panel);
   }
   .shot img { display: block; width: 100%; height: auto; }
   /* The slides lie on one another; the first one gives the box its height, also without JavaScript. */
@@ -93,8 +125,8 @@
   .slide-bar p { flex: 1; margin: 0 8px 0 0; text-align: left; line-height: 1.35; font-size: 14px; color: var(--muted); }
   .slide-bar button { padding: 8px 5px; border: 0; background: none; cursor: pointer; line-height: 0; color: var(--muted); }
   .slide-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 6px; }
-  .dot i { display: block; width: 8px; height: 8px; border-radius: 4px; background: #44444f; transition: width .25s, background .25s; }
-  .dot:hover i { background: #6a6a78; }
+  .dot i { display: block; width: 8px; height: 8px; border-radius: 4px; background: var(--dot); transition: width .25s, background .25s; }
+  .dot:hover i { background: var(--dot-hover); }
   .dot[aria-current="true"] i { width: 20px; background: var(--accent); }
   .play svg { width: 12px; height: 12px; fill: currentColor; }
   .play:hover { color: var(--text); }
@@ -124,16 +156,33 @@
     font-size: 16px;
     transition: border-color .15s, background .15s;
   }
-  .btn:hover { border-color: #4a4a56; background: #18181d; }
+  .btn:hover { border-color: var(--hover-line); background: var(--hover); }
   .btn.primary { border-color: var(--accent); }
   .btn.primary:hover { background: rgba(91, 108, 255, 0.12); }
   .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   footer {
     margin-top: 24px;
     font-size: 13px;
-    color: #6f6f7a;
+    color: var(--faint);
   }
   footer a { color: inherit; }
+  .theme {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 9px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    line-height: 0;
+    cursor: pointer;
+  }
+  .theme:hover { color: var(--text); border-color: var(--line); background: var(--hover); }
+  .theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* The icon is the theme a press gives. */
+  [data-theme="dark"] .theme .moon, [data-theme="light"] .theme .sun { display: none; }
   /* A wide window: the text beside the picture, so that all of it fits one screen. */
   @media (min-width: 1024px) {
     :root { --shot: min(100%, max(480px, calc((100vh - 110px) * 1.58))); }
@@ -169,6 +218,9 @@
 </style>
 </head>
 <body>
+<button class="theme" id="theme" type="button" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg>
+</button>
 <main>
   <div class="brand"><img src="assets/apple-touch-icon.png" alt="" width="44" height="44">tablex</div>
   <div class="shot slides" id="slides">
@@ -219,6 +271,32 @@
       if (next.complete && next.naturalWidth) show(at + 1);
     }, 5000);
   }
+  // Each picture has a twin for the light theme: `name.webp` and `name-light.webp`.
+  function picture(slide, light) { return slide.getAttribute("src").replace(/(-light)?\.webp/, light ? "-light.webp" : ".webp"); }
+  var root = document.documentElement, button = document.getElementById("theme"), bar_color = document.querySelector('meta[name="theme-color"]');
+  function dress() {
+    var light = root.dataset.theme === "light";
+    slides.forEach(function (slide) { if (picture(slide, light) !== slide.getAttribute("src")) slide.src = picture(slide, light); });
+    bar_color.content = light ? "#ffffff" : "#0f0f12";
+    button.setAttribute("aria-label", light ? "Use the dark theme" : "Use the light theme");
+    button.title = light ? "Dark theme" : "Light theme";
+  }
+  button.onclick = function () {
+    var theme = root.dataset.theme === "light" ? "dark" : "light", first = new Image(), done = false;
+    function change() {
+      if (done) return;
+      done = true;
+      root.dataset.theme = theme;
+      dress();
+    }
+    try { localStorage.setItem("tablex-site-theme", theme); } catch (e) {}
+    // The page and the picture on show change together: the picture is loaded first, for half a second at most.
+    first.onload = first.onerror = change;
+    first.src = picture(slides[at], theme === "light");
+    setTimeout(change, 500);
+  };
+  dress();
+  button.hidden = false;
   slides.forEach(function (slide, index) {
     slide.loading = "eager";
     if (index) slide.setAttribute("aria-hidden", "true");
