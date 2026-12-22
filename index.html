@@ -167,20 +167,15 @@
   }
   footer a { color: inherit; }
   .theme {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    padding: 9px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: none;
-    color: var(--muted);
-    line-height: 0;
-    cursor: pointer;
+    position: absolute; top: 20px; right: 20px;
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--hover);
+    color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
   }
-  .theme:hover { color: var(--text); border-color: var(--line); background: var(--hover); }
+  .theme[hidden] { display: none; }
+  .theme:hover { border-color: var(--accent); }
   .theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .theme svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   /* The icon is the theme a press gives. */
   [data-theme="dark"] .theme .moon, [data-theme="light"] .theme .sun { display: none; }
   /* A wide window: the text beside the picture, so that all of it fits one screen. */
@@ -214,6 +209,8 @@
     h1 { font-size: 16px; }
     .actions { gap: 10px; width: 100%; }
     .btn { min-width: 0; flex: 1 1 auto; padding-left: 12px; padding-right: 12px; }
+    /* At the left, so the theme switch has room beside it. */
+    .brand { align-self: flex-start; justify-self: start; margin-right: auto; }
     .slide-bar { flex-wrap: wrap; justify-content: center; column-gap: 0; }
     .slide-bar p { flex: 1 0 100%; margin: 0; text-align: center; }
   }
@@ -224,6 +221,7 @@
   <div class="brand"><img src="assets/apple-touch-icon.png" alt="" width="44" height="44">tablex</div>
   <button class="theme" id="theme" type="button" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg>
+    <span class="moon">Dark</span><span class="sun">Light</span>
   </button>
   <div class="shot slides" id="slides">
     <img src="assets/app.webp?v=0.1.24b" width="2240" height="1418" class="on" data-caption="Browse, query and edit in one window" alt="A table in the grid, with the connection tree and the SQL editor">
