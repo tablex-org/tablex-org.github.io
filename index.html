@@ -40,7 +40,7 @@
     --muted: #9a9aa6;
     --line: #2c2c34;
     --accent: #5b6cff;
-    --shot: min(100%, max(320px, calc((100vh - 390px) * 1.58)));
+    --shot: 100%;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -58,7 +58,7 @@
   }
   main {
     width: 100%;
-    max-width: 980px;
+    max-width: 1160px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -75,7 +75,6 @@
   }
   .brand img { width: 40px; height: 40px; }
   .shot {
-    /* The whole page fits one screen, as on a laptop: the window shrinks with the height. */
     width: var(--shot);
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -100,7 +99,7 @@
   .play:hover { color: var(--text); }
   @media (prefers-reduced-motion: reduce) { .slides img, .slides img.on, .dot i { transition: none; } }
   h1 {
-    margin: 24px 0 0;
+    margin: 0;
     max-width: 860px;
     font-size: 17px;
     font-weight: 400;
@@ -112,7 +111,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 16px;
-    margin-top: 22px;
+    margin: 22px 0 32px;
   }
   .btn {
     min-width: 150px;
@@ -146,27 +145,27 @@
 <body>
 <main>
   <div class="brand"><img src="assets/apple-touch-icon.png" alt="" width="44" height="44">tablex</div>
-  <div class="shot slides" id="slides">
-    <img src="assets/app.webp?v=0.1.24" width="1600" height="1013" class="on" data-caption="Browse, query and edit in one window" alt="A table in the grid, with the connection tree and the SQL editor">
-    <img src="assets/dashboards.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="Dashboards from your own queries" alt="A dashboard of saved queries with charts and numbers">
-    <img src="assets/server.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="A live dashboard of the server" alt="The server dashboard of a PostgreSQL connection with sessions, transactions and cache charts">
-    <img src="assets/assistant.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="An assistant that asks before it changes data" alt="The AI assistant asking before it runs a statement that changes data">
-    <img src="assets/mongodb.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="MongoDB documents in the same grid" alt="A MongoDB collection in the grid">
-    <img src="assets/diagram.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="Diagrams of your tables" alt="A diagram of the tables of a database and their relations">
-  </div>
-  <div class="slide-bar" id="slide-bar" role="group" aria-label="Screenshots" hidden></div>
   <h1><strong>tablex</strong> is a fast, native, cross-platform database client built in Rust. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch and more in one app for macOS, Linux and Windows, with an AI assistant built in.</h1>
   <div class="actions">
     <a class="btn primary" href="https://github.com/tablex-org/tablex/releases/latest">Download</a>
     <a class="btn" href="docs/">Documentation</a>
     <a class="btn" href="https://github.com/tablex-org/tablex">GitHub</a>
   </div>
+  <div class="shot slides" id="slides">
+    <img src="assets/app.webp?v=0.1.24b" width="2240" height="1418" class="on" data-caption="Browse, query and edit in one window" alt="A table in the grid, with the connection tree and the SQL editor">
+    <img src="assets/dashboards.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Dashboards from your own queries" alt="A dashboard of saved queries with charts and numbers">
+    <img src="assets/server.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="A live dashboard of the server" alt="The server dashboard of a PostgreSQL connection with sessions, transactions and cache charts">
+    <img src="assets/assistant.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="An assistant that asks before it changes data" alt="The AI assistant asking before it runs a statement that changes data">
+    <img src="assets/mongodb.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="MongoDB documents in the same grid" alt="A MongoDB collection in the grid">
+    <img src="assets/diagram.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Diagrams of your tables" alt="A diagram of the tables of a database and their relations">
+  </div>
+  <div class="slide-bar" id="slide-bar" role="group" aria-label="Screenshots" hidden></div>
   <footer>Free and open source (Apache-2.0) · macOS 12 or later (Apple silicon and Intel) · Linux and Windows 10 or later (preview)</footer>
 </main>
 <script>
 (function () {
   var box = document.getElementById("slides"), bar = document.getElementById("slide-bar");
-  var slides = box.querySelectorAll("img"), at = 0, timer = 0, held = false;
+  var slides = box.querySelectorAll("img"), at = 0, timer = 0;
   var paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var icons = { pause: "M1 0h3v12H1zM8 0h3v12H8z", play: "M2 0l10 6-10 6z" };
   var caption = document.createElement("p"), dots = [];
@@ -183,7 +182,7 @@
   }
   function plan() {
     clearInterval(timer);
-    if (!paused && !held && !document.hidden) timer = setInterval(function () {
+    if (!paused && !document.hidden) timer = setInterval(function () {
       var next = slides[(at + 1) % slides.length];
       // A slide that has not loaded yet waits for the next turn instead of showing an empty window.
       if (next.complete && next.naturalWidth) show(at + 1);
@@ -210,8 +209,6 @@
   }
   play.onclick = function () { paused = !paused; label(); plan(); };
   bar.appendChild(play);
-  box.addEventListener("mouseenter", function () { held = true; plan(); });
-  box.addEventListener("mouseleave", function () { held = false; plan(); });
   document.addEventListener("visibilitychange", plan);
   label();
   show(0);
