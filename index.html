@@ -163,7 +163,8 @@
     h1 { font-size: 16px; }
     .actions { gap: 10px; width: 100%; }
     .btn { min-width: 0; flex: 1 1 auto; padding-left: 12px; padding-right: 12px; }
-    .slide-bar { min-height: 40px; }
+    .slide-bar { flex-wrap: wrap; justify-content: center; column-gap: 0; }
+    .slide-bar p { flex: 1 0 100%; margin: 0; text-align: center; }
   }
 </style>
 </head>
@@ -173,9 +174,14 @@
   <div class="shot slides" id="slides">
     <img src="assets/app.webp?v=0.1.24b" width="2240" height="1418" class="on" data-caption="Browse, query and edit in one window" alt="A table in the grid, with the connection tree and the SQL editor">
     <img src="assets/dashboards.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Dashboards from your own queries" alt="A dashboard of saved queries with charts and numbers">
+    <img src="assets/drivers.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Install only the drivers you need" alt="The Driver Manager with PostgreSQL, MySQL, SQLite, ClickHouse, DuckDB and MongoDB drivers and their versions">
+    <img src="assets/builder.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Build a query by linking tables" alt="The query builder with three joined tables, the columns to show, the SQL it writes and its result">
     <img src="assets/server.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="A live dashboard of the server" alt="The server dashboard of a PostgreSQL connection with sessions, transactions and cache charts">
     <img src="assets/assistant.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="An assistant that asks before it changes data" alt="The AI assistant asking before it runs a statement that changes data">
+    <img src="assets/plan.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="See what a query costs, step by step" alt="A query plan as a tree with the cost and the rows of each step">
     <img src="assets/mongodb.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="MongoDB documents in the same grid" alt="A MongoDB collection in the grid">
+    <img src="assets/compare.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Compare two schemas and bring them in line" alt="A schema comparison with the differences of a table and the lines that change">
+    <img src="assets/map.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Shapes and points on a map" alt="A query result with areas, lines and points drawn on a map">
     <img src="assets/diagram.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Diagrams of your tables" alt="A diagram of the tables of a database and their relations">
   </div>
   <div class="slide-bar" id="slide-bar" role="group" aria-label="Screenshots" hidden></div>
