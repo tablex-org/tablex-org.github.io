@@ -134,6 +134,30 @@
     color: #6f6f7a;
   }
   footer a { color: inherit; }
+  /* A wide window: the text beside the picture, so that all of it fits one screen. */
+  @media (min-width: 1024px) {
+    :root { --shot: min(100%, max(480px, calc((100vh - 110px) * 1.58))); }
+    body { padding: 24px 32px; }
+    main {
+      max-width: 1480px;
+      display: grid;
+      grid-template-columns: clamp(352px, 28vw, 400px) minmax(0, auto);
+      grid-template-rows: 1fr auto auto auto auto 1fr auto;
+      grid-template-areas: ". shot" "brand shot" "text shot" "links shot" "foot shot" ". shot" ". bar";
+      column-gap: clamp(28px, 3.5vw, 56px);
+      justify-content: center;
+      justify-items: start;
+      text-align: left;
+    }
+    .brand { grid-area: brand; font-size: 32px; }
+    .brand img { width: 48px; height: 48px; }
+    .shot { grid-area: shot; align-self: end; }
+    .slide-bar { grid-area: bar; margin: 12px 0 0; }
+    h1 { grid-area: text; margin: 0; }
+    .actions { grid-area: links; justify-content: flex-start; gap: 10px; margin-top: 26px; }
+    .btn { min-width: 0; padding: 9px 16px; font-size: 15px; }
+    footer { grid-area: foot; }
+  }
   @media (max-width: 600px) {
     .brand { font-size: 24px; }
     h1 { font-size: 16px; }
