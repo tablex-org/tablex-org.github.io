@@ -200,6 +200,8 @@
     }
     .brand { grid-area: brand; font-size: 32px; }
     .brand img { width: 48px; height: 48px; }
+    /* In the text's column: beside the picture it would look like a part of the window shown there. */
+    .theme { position: static; grid-area: brand; justify-self: end; align-self: center; margin-bottom: 20px; }
     .shot { grid-area: shot; align-self: end; }
     .slide-bar { grid-area: bar; margin: 12px 0 0; }
     h1 { grid-area: text; margin: 0; }
@@ -218,11 +220,11 @@
 </style>
 </head>
 <body>
-<button class="theme" id="theme" type="button" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg>
-</button>
 <main>
   <div class="brand"><img src="assets/apple-touch-icon.png" alt="" width="44" height="44">tablex</div>
+  <button class="theme" id="theme" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg>
+  </button>
   <div class="shot slides" id="slides">
     <img src="assets/app.webp?v=0.1.24b" width="2240" height="1418" class="on" data-caption="Browse, query and edit in one window" alt="A table in the grid, with the connection tree and the SQL editor">
     <img src="assets/dashboards.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Dashboards from your own queries" alt="A dashboard of saved queries with charts and numbers">
