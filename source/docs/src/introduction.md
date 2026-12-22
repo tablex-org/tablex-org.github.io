@@ -2,11 +2,11 @@
 
 tablex is a database client for macOS, Linux and Windows. It is written in Rust and built for speed: results travel from the driver to the grid as Apache Arrow, and the grid is virtualized, so it only draws the rows in view.
 
-These pages describe tablex 0.1.11. What each later version added is in its [release notes](https://github.com/tablex-org/tablex/releases).
+These pages cover the main features of tablex. What each version added is in its [release notes](https://github.com/tablex-org/tablex/releases).
 
 ## Databases
 
-tablex connects to 36 databases and services through 12 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
+tablex connects to 44 databases and services through 15 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
 
 | Category | Database | Driver |
 |---|---|---|
@@ -26,9 +26,13 @@ tablex connects to 36 databases and services through 12 drivers. A database that
 |  | PlanetScale | MySQL |
 |  | Dolt | MySQL |
 |  | OceanBase | MySQL |
+|  | PolarDB for MySQL | MySQL |
+|  | PolarDB for PostgreSQL | PostgreSQL |
+|  | openGauss | PostgreSQL |
 |  | Azure SQL Database | SQL Server |
 | Analytics | ClickHouse | ClickHouse |
 |  | DuckDB | DuckDB |
+|  | Trino | Trino |
 |  | Amazon Redshift | PostgreSQL |
 |  | Materialize | PostgreSQL |
 |  | StarRocks | MySQL |
@@ -40,6 +44,10 @@ tablex connects to 36 databases and services through 12 drivers. A database that
 |  | PGlite | PostgreSQL |
 | Document | MongoDB | MongoDB |
 |  | FerretDB | MongoDB |
+| Wide-column | Apache Cassandra | Cassandra |
+|  | ScyllaDB | Cassandra |
+| Search | Elasticsearch | Elasticsearch |
+|  | OpenSearch | Elasticsearch |
 | Key-value | Redis (single server, Sentinel, Cluster) | Redis |
 |  | Valkey | Redis |
 |  | Dragonfly | Redis |
@@ -58,6 +66,8 @@ Each database has its own driver. Drivers are not part of the app download. You 
 - Write SQL and MongoDB scripts in editors with completion, query history and saved scripts.
 - Use the app in English, Vietnamese or Simplified Chinese (简体中文).
 - Work in tabs and split panes, use the command palette, and draw table and database diagrams.
+- Build dashboards from your own queries, and watch a server with its dashboard and process list, for the databases that have one.
+- Compare schemas and data, move data between databases, import and export files, back up and restore, and schedule tasks.
 - Ask an [AI assistant](assistant.md) about your schema and data. It only sees what you allow for each connection, and it asks before it changes anything.
 - Let other AI tools use your saved connections through [tablex-mcp](tablex-mcp.md).
 

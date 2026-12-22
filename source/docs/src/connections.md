@@ -74,6 +74,28 @@ ClickHouse has no **TLS/SSL** tab.
 - Firebird 3, 4 and 5 are supported. Scripts may use `SET TERM` and PSQL blocks (`EXECUTE BLOCK`, procedures and triggers); a block runs as one statement.
 - **Backup** and **Restore** use `gbak`, Firebird's own tool, which has to be installed on the computer that runs tablex. tablex looks for it on your `PATH` and in the usual install folders; **Settings** can name it. The password is given to `gbak` in a private file for the run only, never on its command line.
 
+### Trino
+
+- The database is a **catalog**, with an optional schema. Without one, use full names such as `catalog.schema.table`.
+- The port defaults to `8080`, or `443` with TLS. A password is sent only over TLS: without it, tablex refuses to connect.
+- Extra URL parameters are Trino session properties, for example `query_max_run_time=5m`.
+- What you can edit depends on the connector behind the catalog.
+
+### Cassandra and ScyllaDB
+
+- **Host** takes one or more contact points. The port defaults to `9042`, and the keyspace is optional.
+- **Datacenter** and **Consistency** choose which nodes answer and how many of them. The default is `local_quorum`.
+- TLS can check the certificate chain and the node's address, the chain only, or nothing.
+- Rows are edited by their full primary key. The filter builder offers only what CQL can run, and shows `ALLOW FILTERING` in the statement when it needs it.
+
+### Elasticsearch and OpenSearch
+
+- Both use the same driver. The port defaults to `9200`, and a new connection starts with HTTPS on.
+- Sign in with a user and a password, or with an API key. Either one is sent only over HTTPS.
+- The tree lists indices, data streams, aliases and templates.
+- The editor runs one SQL statement, or a console request such as `GET orders/_search` followed by its JSON body.
+- Documents are edited by their `_id`.
+
 ### SQLite
 
 SQLite has a **File Path** field instead of host, port and password. Type the path, or click the folder button (**Choose a database file**). SQLite has no **TLS/SSL** or **Tunnel / Proxy** tab.
@@ -91,6 +113,9 @@ Paste the URL into **URL**, then click the link button. These schemes are accept
 | Redis | `redis://`, `rediss://` |
 | ClickHouse | `clickhouse://`, `http://`, `https://` |
 | Firebird | `firebird://` |
+| Trino | `trino://` |
+| Cassandra, ScyllaDB | `cassandra://` |
+| Elasticsearch, OpenSearch | `elasticsearch://`, `opensearch://` |
 
 If the scheme does not match the type you chose, tablex says so and shows the one it expects. For example: `postgresql://user:password@host:5432/database`.
 

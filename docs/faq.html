@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-6faf94ae.js";
+            window.path_to_searchindex_js = "searchindex-6bfc2cc6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -209,6 +209,9 @@
 <li><strong>Linux:</strong> tablex needs glibc 2.31 or newer, a Wayland or X11 session, and a Vulkan or OpenGL driver. When none is found, tablex says so. For an AppImage, run <code>chmod +x</code> on it first. See <a href="install.html#linux-preview">Linux</a>.</li>
 <li>If it still does not open, <a href="#report-a-bug">report it</a>.</li>
 </ul>
+<h2 id="the-dock-icon-shows-but-there-is-no-window-macos"><a class="header" href="#the-dock-icon-shows-but-there-is-no-window-macos">The Dock icon shows but there is no window (macOS)</a></h2>
+<p>In 0.1.23 and earlier, the red close button closed the window but left tablex running, and a click on the Dock icon did not bring the window back. Press ⌘Q while tablex is the active app (or right-click the Dock icon and choose <strong>Quit</strong>), open it again, and update to 0.1.24 or later.</p>
+<p>Since 0.1.24 the close button hides tablex, and the Dock icon shows it again with your tabs as you left them. To quit, press ⌘Q.</p>
 <h2 id="updates"><a class="header" href="#updates">Updates</a></h2>
 <ul>
 <li><strong>Where do I check?</strong> Click the <strong>Updates</strong> button in the title bar, or choose <strong>tablex → Check for Updates…</strong> on macOS. See <a href="install.html#updates">Updates</a>.</li>

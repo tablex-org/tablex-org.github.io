@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tablex — a fast, native, cross-platform database client built in Rust</title>
-<meta name="description" content="tablex is a fast, native, cross-platform database client built in Rust, for macOS, Linux and Windows. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, MongoDB, Redis, ClickHouse and more in one app, with an AI assistant. Free and open source.">
+<meta name="description" content="tablex is a fast, native, cross-platform database client built in Rust, for macOS, Linux and Windows. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch and more in one app, with an AI assistant. Free and open source.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f0f12">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -12,10 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="tablex">
 <meta property="og:title" content="tablex — a fast, native, cross-platform database client built in Rust">
-<meta property="og:description" content="A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, MongoDB, Redis, ClickHouse and more, on macOS, Linux and Windows. Free and open source.">
+<meta property="og:description" content="A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch and more, on macOS, Linux and Windows. Free and open source.">
 <link rel="canonical" href="https://tablex-org.github.io/">
 <meta property="og:url" content="https://tablex-org.github.io/">
-<meta property="og:image" content="https://tablex-org.github.io/assets/og.png?v=0.1.11">
+<meta property="og:image" content="https://tablex-org.github.io/assets/og.png?v=0.1.24">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "tablex",
-  "description": "A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, MongoDB, Redis, ClickHouse and more in one app for macOS, Linux and Windows, with an AI assistant.",
+  "description": "A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch and more in one app for macOS, Linux and Windows, with an AI assistant.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS 12 or later, Linux, Windows 10 or later",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -40,6 +40,7 @@
     --muted: #9a9aa6;
     --line: #2c2c34;
     --accent: #5b6cff;
+    --shot: min(100%, max(320px, calc((100vh - 390px) * 1.58)));
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -75,7 +76,7 @@
   .brand img { width: 40px; height: 40px; }
   .shot {
     /* The whole page fits one screen, as on a laptop: the window shrinks with the height. */
-    width: min(100%, max(320px, calc((100vh - 300px) * 1.38)));
+    width: var(--shot);
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
@@ -83,10 +84,25 @@
     background: #16161a;
   }
   .shot img { display: block; width: 100%; height: auto; }
+  /* The slides lie on one another; the first one gives the box its height, also without JavaScript. */
+  .slides { display: grid; }
+  .slides img { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+  .slides img.on { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+  .slide-bar { width: var(--shot); display: flex; align-items: center; gap: 4px; min-height: 28px; margin: 12px auto 0; }
+  .slide-bar[hidden] { display: none; }
+  .slide-bar p { flex: 1; margin: 0 8px 0 0; text-align: left; line-height: 1.35; font-size: 14px; color: var(--muted); }
+  .slide-bar button { padding: 8px 5px; border: 0; background: none; cursor: pointer; line-height: 0; color: var(--muted); }
+  .slide-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 6px; }
+  .dot i { display: block; width: 8px; height: 8px; border-radius: 4px; background: #44444f; transition: width .25s, background .25s; }
+  .dot:hover i { background: #6a6a78; }
+  .dot[aria-current="true"] i { width: 20px; background: var(--accent); }
+  .play svg { width: 12px; height: 12px; fill: currentColor; }
+  .play:hover { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .slides img, .slides img.on, .dot i { transition: none; } }
   h1 {
     margin: 24px 0 0;
-    max-width: 760px;
-    font-size: 18px;
+    max-width: 860px;
+    font-size: 17px;
     font-weight: 400;
     color: var(--muted);
   }
@@ -121,17 +137,25 @@
   @media (max-width: 600px) {
     .brand { font-size: 24px; }
     h1 { font-size: 16px; }
-    .btn { min-width: 0; flex: 1; }
+    .actions { gap: 10px; width: 100%; }
+    .btn { min-width: 0; flex: 1 1 auto; padding-left: 12px; padding-right: 12px; }
+    .slide-bar { min-height: 40px; }
   }
 </style>
 </head>
 <body>
 <main>
   <div class="brand"><img src="assets/apple-touch-icon.png" alt="" width="44" height="44">tablex</div>
-  <div class="shot">
-    <img src="assets/app.webp" width="1400" height="1014" alt="tablex with the connection tree expanded down to the columns of a PostgreSQL table, the SQL editor and the result grid">
+  <div class="shot slides" id="slides">
+    <img src="assets/app.webp?v=0.1.24" width="1600" height="1013" class="on" data-caption="Browse, query and edit in one window" alt="A table in the grid, with the connection tree and the SQL editor">
+    <img src="assets/dashboards.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="Dashboards from your own queries" alt="A dashboard of saved queries with charts and numbers">
+    <img src="assets/server.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="A live dashboard of the server" alt="The server dashboard of a PostgreSQL connection with sessions, transactions and cache charts">
+    <img src="assets/assistant.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="An assistant that asks before it changes data" alt="The AI assistant asking before it runs a statement that changes data">
+    <img src="assets/mongodb.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="MongoDB documents in the same grid" alt="A MongoDB collection in the grid">
+    <img src="assets/diagram.webp?v=0.1.24" width="1600" height="1013" loading="lazy" decoding="async" data-caption="Diagrams of your tables" alt="A diagram of the tables of a database and their relations">
   </div>
-  <h1><strong>tablex</strong> is a fast, native, cross-platform database client built in Rust. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, MongoDB, Redis, ClickHouse and more in one app for macOS, Linux and Windows, with an AI assistant built in.</h1>
+  <div class="slide-bar" id="slide-bar" role="group" aria-label="Screenshots" hidden></div>
+  <h1><strong>tablex</strong> is a fast, native, cross-platform database client built in Rust. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch and more in one app for macOS, Linux and Windows, with an AI assistant built in.</h1>
   <div class="actions">
     <a class="btn primary" href="https://github.com/tablex-org/tablex/releases/latest">Download</a>
     <a class="btn" href="docs/">Documentation</a>
@@ -139,5 +163,61 @@
   </div>
   <footer>Free and open source (Apache-2.0) · macOS 12 or later (Apple silicon and Intel) · Linux and Windows 10 or later (preview)</footer>
 </main>
+<script>
+(function () {
+  var box = document.getElementById("slides"), bar = document.getElementById("slide-bar");
+  var slides = box.querySelectorAll("img"), at = 0, timer = 0, held = false;
+  var paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var icons = { pause: "M1 0h3v12H1zM8 0h3v12H8z", play: "M2 0l10 6-10 6z" };
+  var caption = document.createElement("p"), dots = [];
+  bar.appendChild(caption);
+  function show(next) {
+    slides[at].classList.remove("on");
+    slides[at].setAttribute("aria-hidden", "true");
+    dots[at].removeAttribute("aria-current");
+    at = (next + slides.length) % slides.length;
+    slides[at].classList.add("on");
+    slides[at].removeAttribute("aria-hidden");
+    dots[at].setAttribute("aria-current", "true");
+    caption.textContent = slides[at].dataset.caption;
+  }
+  function plan() {
+    clearInterval(timer);
+    if (!paused && !held && !document.hidden) timer = setInterval(function () {
+      var next = slides[(at + 1) % slides.length];
+      // A slide that has not loaded yet waits for the next turn instead of showing an empty window.
+      if (next.complete && next.naturalWidth) show(at + 1);
+    }, 5000);
+  }
+  slides.forEach(function (slide, index) {
+    slide.loading = "eager";
+    if (index) slide.setAttribute("aria-hidden", "true");
+    var dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.setAttribute("aria-label", slide.dataset.caption);
+    dot.innerHTML = "<i></i>";
+    dot.onclick = function () { show(index); plan(); };
+    bar.appendChild(dot);
+    dots.push(dot);
+  });
+  var play = document.createElement("button");
+  play.type = "button";
+  play.className = "play";
+  function label() {
+    play.setAttribute("aria-label", paused ? "Play the slides" : "Pause the slides");
+    play.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (paused ? icons.play : icons.pause) + '"/></svg>';
+  }
+  play.onclick = function () { paused = !paused; label(); plan(); };
+  bar.appendChild(play);
+  box.addEventListener("mouseenter", function () { held = true; plan(); });
+  box.addEventListener("mouseleave", function () { held = false; plan(); });
+  document.addEventListener("visibilitychange", plan);
+  label();
+  show(0);
+  bar.hidden = false;
+  plan();
+})();
+</script>
 </body>
 </html>

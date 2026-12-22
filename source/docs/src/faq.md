@@ -44,6 +44,12 @@ If **Reconnect** fails, the server is probably not reachable. Check the host, th
 - **Linux:** tablex needs glibc 2.31 or newer, a Wayland or X11 session, and a Vulkan or OpenGL driver. When none is found, tablex says so. For an AppImage, run `chmod +x` on it first. See [Linux](install.md#linux-preview).
 - If it still does not open, [report it](#report-a-bug).
 
+## The Dock icon shows but there is no window (macOS)
+
+In 0.1.23 and earlier, the red close button closed the window but left tablex running, and a click on the Dock icon did not bring the window back. Press ⌘Q while tablex is the active app (or right-click the Dock icon and choose **Quit**), open it again, and update to 0.1.24 or later.
+
+Since 0.1.24 the close button hides tablex, and the Dock icon shows it again with your tabs as you left them. To quit, press ⌘Q.
+
 ## Updates
 
 - **Where do I check?** Click the **Updates** button in the title bar, or choose **tablex → Check for Updates…** on macOS. See [Updates](install.md#updates).
