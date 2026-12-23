@@ -69,8 +69,9 @@ OceanBase's color from Simple Icons' own data (`#0181FD`); geometry is unmodifie
 read on the Light surface, so its mark is a neutral grey `#8B8B8B`; geometry is unmodified. Each name and logo remains
 the trademark of its owner, shown only to name the database.
 
-KeyDB's black lines and Dragonfly's white do not read on both themes, so both are a neutral grey
-`#8B8B8B`, and KeyDB's yellow is darkened to `#F2C200`. Dragonfly's file is cropped to the mark (`0 0 88 88`), without the name beside it.
+KeyDB's black lines do not read on the dark surface, so they are a neutral grey `#8B8B8B`, and its yellow is
+darkened to `#F2C200`. Dragonfly's white does not read on the light one: it is filled with a lighter tone of the violet
+of its own site (`#5A3EE0`), `#7159EA`. Dragonfly's file is cropped to the mark (`0 0 88 88`), without the name beside it.
 
 `redshift.svg`, `elasticache.svg`, `memorydb.svg`, `polardb.svg` and `opengauss.svg` are original pictures drawn for
 tablex, not the vendors' logos: AWS offers its service icons for architecture diagrams, openGauss asks for a written
