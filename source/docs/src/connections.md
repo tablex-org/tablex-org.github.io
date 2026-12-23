@@ -113,6 +113,30 @@ ClickHouse has no **TLS/SSL** tab.
 - A stream shows its messages without leaving a consumer on the server. A bucket shows its keys, and a value can be edited and saved.
 - **Subscribe** follows subjects live. You can also publish a message, or send a request and see the reply.
 
+### Amazon DynamoDB
+
+- **Region**: the AWS region of your tables, for example `eu-west-1`.
+- Sign in with one of these:
+  - **Access key ID** and **Secret access key**. For keys that expire, set **Key type** to **Temporary keys with a session token** and paste the **Session token** too.
+  - **Profile**: a profile of your AWS files (`~/.aws/credentials` and `~/.aws/config`).
+  - Nothing: tablex uses the AWS environment variables, then the `default` profile.
+- Profiles that sign in with SSO, an assumed role or `credential_process` are not supported yet. Get temporary keys with the AWS CLI and paste them.
+- **Endpoint** is optional: DynamoDB Local (`http://localhost:8000`) or a VPC endpoint.
+- The tree lists tables and their indexes. DynamoDB declares only the key attributes, so tablex reads a sample of items to show the others.
+- The editor runs PartiQL (`SELECT`, `INSERT`, `UPDATE`, `DELETE`), `SHOW TABLES`, `DESCRIBE` and `DROP TABLE`, one statement at a time.
+- A filter with `=` on the partition key reads only the matching items. Any other filter scans the table, which costs read capacity: the status bar says how the rows were read. DynamoDB can sort only by the sort key, once the partition key is fixed.
+- Rows are edited by their key. Values keep their type, sets and binary values included.
+
+The user or role needs these permissions on the tables and on their indexes (`table/orders` and `table/orders/index/*`):
+
+| To | Permissions |
+| --- | --- |
+| See the tables | `dynamodb:ListTables` (on `*`), `dynamodb:DescribeTable`, `dynamodb:DescribeTimeToLive` |
+| Read | `dynamodb:Query`, `dynamodb:Scan`, `dynamodb:PartiQLSelect` |
+| Edit rows | `dynamodb:BatchGetItem`, `dynamodb:PutItem`, `dynamodb:UpdateItem`, `dynamodb:DeleteItem` |
+| Change data in the editor | `dynamodb:PartiQLInsert`, `dynamodb:PartiQLUpdate`, `dynamodb:PartiQLDelete` |
+| Drop a table | `dynamodb:DeleteTable` |
+
 ### SQLite
 
 SQLite has a **File Path** field instead of host, port and password. Type the path, or click the folder button (**Choose a database file**). SQLite has no **TLS/SSL** or **Tunnel / Proxy** tab.
@@ -135,6 +159,7 @@ Paste the URL into **URL**, then click the link button. These schemes are accept
 | Elasticsearch, OpenSearch | `elasticsearch://`, `opensearch://` |
 | Apache Kafka | `kafka://` |
 | NATS | `nats://` |
+| Amazon DynamoDB | `dynamodb://` |
 
 If the scheme does not match the type you chose, tablex says so and shows the one it expects. For example: `postgresql://user:password@host:5432/database`.
 
