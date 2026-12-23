@@ -165,8 +165,7 @@
   .found p a { color: var(--text); }
   .found [role="option"] { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 15px; line-height: 1.4; }
   .found [role="option"][aria-selected="true"] { background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); }
-  .found img, .found i { flex: none; width: 20px; height: 20px; object-fit: contain; }
-  .found i { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 5px; font: 600 9px/1 inherit; font-style: normal; font-size: 9px; color: var(--muted); }
+  .found img { flex: none; width: 20px; height: 20px; object-fit: contain; }
   .found small { margin-left: auto; padding-left: 10px; font-size: 13px; color: var(--muted); text-align: right; }
   .actions {
     display: flex;
@@ -392,12 +391,12 @@
     ["YugabyteDB", "PostgreSQL", "yugabytedb", "", "postgresql-mysql-and-mariadb"],
     ["TimescaleDB", "PostgreSQL", "timescale", "", "postgresql-mysql-and-mariadb"],
     ["QuestDB", "PostgreSQL", "questdb", "", "postgresql-mysql-and-mariadb"],
-    ["Amazon Redshift", "PostgreSQL", "", "AWS", "postgresql-mysql-and-mariadb"],
+    ["Amazon Redshift", "PostgreSQL", "redshift", "AWS", "postgresql-mysql-and-mariadb"],
     ["Materialize", "PostgreSQL", "materialize", "", "postgresql-mysql-and-mariadb"],
     ["PGlite", "PostgreSQL", "pglite", "", "postgresql-mysql-and-mariadb"],
-    ["openGauss", "PostgreSQL", "", "", "postgresql-mysql-and-mariadb"],
-    ["PolarDB for PostgreSQL", "PostgreSQL", "", "Alibaba Cloud", "postgresql-mysql-and-mariadb"],
-    ["PolarDB for MySQL", "MySQL", "", "Alibaba Cloud", "postgresql-mysql-and-mariadb"],
+    ["openGauss", "PostgreSQL", "opengauss", "", "postgresql-mysql-and-mariadb"],
+    ["PolarDB for PostgreSQL", "PostgreSQL", "polardb", "Alibaba Cloud", "postgresql-mysql-and-mariadb"],
+    ["PolarDB for MySQL", "MySQL", "polardb", "Alibaba Cloud", "postgresql-mysql-and-mariadb"],
     ["PlanetScale", "MySQL", "planetscale", "", "postgresql-mysql-and-mariadb"],
     ["TiDB", "MySQL", "tidb", "", "postgresql-mysql-and-mariadb"],
     ["SingleStore", "MySQL", "singlestore", "MemSQL", "postgresql-mysql-and-mariadb"],
@@ -409,10 +408,10 @@
     ["Azure SQL Database", "SQL Server", "azure-sql", "", "add-a-connection"],
     ["FerretDB", "MongoDB", "ferretdb", "", "mongodb"],
     ["Valkey", "Redis", "valkey", "", "redis"],
-    ["Dragonfly", "Redis", "", "", "redis"],
-    ["KeyDB", "Redis", "", "", "redis"],
-    ["Amazon ElastiCache", "Redis", "", "AWS", "redis"],
-    ["Amazon MemoryDB", "Redis", "", "AWS", "redis"]
+    ["Dragonfly", "Redis", "dragonfly", "", "redis"],
+    ["KeyDB", "Redis", "keydb", "", "redis"],
+    ["Amazon ElastiCache", "Redis", "elasticache", "AWS", "redis"],
+    ["Amazon MemoryDB", "Redis", "memorydb", "AWS", "redis"]
   ];
   var find = document.getElementById("find"), box = document.getElementById("find-box"), found = document.getElementById("found");
   var note = document.getElementById("find-note"), options = document.getElementById("find-options"), at = -1;
@@ -465,9 +464,9 @@
   }
   function bold(text) { var b = document.createElement("b"); b.textContent = text; return b; }
   function option(entry, index) {
-    var link = document.createElement("a"), side = document.createElement("small"), mark;
-    if (entry.logo) { mark = document.createElement("img"); mark.src = "assets/db/" + entry.logo + ".svg"; mark.alt = ""; }
-    else { mark = document.createElement("i"); mark.setAttribute("aria-hidden", "true"); mark.textContent = entry.name.replace(/^(Amazon|Apache) /, "").slice(0, 2).toUpperCase(); }
+    var link = document.createElement("a"), side = document.createElement("small"), mark = document.createElement("img");
+    mark.src = "assets/db/" + entry.logo + ".svg";
+    mark.alt = "";
     // Which driver opens it, when that is not plain from its name.
     side.textContent = entry.as && plain(entry.as).length > 2 ? entry.as : entry.name.slice(-entry.driver.length) === entry.driver && entry.name.indexOf(" for ") < 0 ? "" : entry.driver + " driver";
     link.id = "find-" + index;
