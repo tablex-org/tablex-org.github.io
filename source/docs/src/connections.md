@@ -96,6 +96,23 @@ ClickHouse has no **TLS/SSL** tab.
 - The editor runs one SQL statement, or a console request such as `GET orders/_search` followed by its JSON body.
 - Documents are edited by their `_id`.
 
+### Apache Kafka
+
+- **Host** takes one or more brokers, separated by commas. The port defaults to `9092`.
+- Sign in with SASL PLAIN, SCRAM-SHA-256 or SCRAM-SHA-512, or with none. TLS can use your own CA and a client certificate.
+- Through an SSH tunnel, every broker you list is forwarded. A broker that is not listed cannot be reached.
+- The tree lists topics, consumer groups and brokers. A topic opens as a table of messages: **FILTER** keeps the ones that contain a text, and **FROM** chooses the partition and where to start (`NEWEST`, `OLDEST`, `OFFSET 100` or `TIMESTAMP '2026-01-01T00:00:00Z'`).
+- The editor runs one command at a time, such as `CONSUME orders FROM OLDEST FILTER 'paid'`, `PRODUCE orders KEY '1' VALUE 'text'`, `LAG billing` or `DESCRIBE TOPIC orders`.
+- Reading messages never moves the offsets of a consumer group. Deleting a topic or a group, and moving a group's offsets, count as dangerous changes.
+
+### NATS
+
+- The port defaults to `4222`. **Other servers** takes more servers of the same cluster.
+- Sign in with a user and a password, a token, an NKey seed or a credentials file, or with none.
+- The tree lists JetStream streams, key-value buckets and object stores, and the server itself.
+- A stream shows its messages without leaving a consumer on the server. A bucket shows its keys, and a value can be edited and saved.
+- **Subscribe** follows subjects live. You can also publish a message, or send a request and see the reply.
+
 ### SQLite
 
 SQLite has a **File Path** field instead of host, port and password. Type the path, or click the folder button (**Choose a database file**). SQLite has no **TLS/SSL** or **Tunnel / Proxy** tab.
@@ -116,6 +133,8 @@ Paste the URL into **URL**, then click the link button. These schemes are accept
 | Trino | `trino://` |
 | Cassandra, ScyllaDB | `cassandra://` |
 | Elasticsearch, OpenSearch | `elasticsearch://`, `opensearch://` |
+| Apache Kafka | `kafka://` |
+| NATS | `nats://` |
 
 If the scheme does not match the type you chose, tablex says so and shows the one it expects. For example: `postgresql://user:password@host:5432/database`.
 

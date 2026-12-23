@@ -6,7 +6,7 @@ These pages cover the main features of tablex. What each version added is in its
 
 ## Databases
 
-tablex connects to 44 databases and services through 15 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
+tablex connects to 46 databases and services through 17 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
 
 | Category | Database | Driver |
 |---|---|---|
@@ -48,6 +48,8 @@ tablex connects to 44 databases and services through 15 drivers. A database that
 |  | ScyllaDB | Cassandra |
 | Search | Elasticsearch | Elasticsearch |
 |  | OpenSearch | Elasticsearch |
+| Message queues | Apache Kafka | Kafka |
+|  | NATS | NATS |
 | Key-value | Redis (single server, Sentinel, Cluster) | Redis |
 |  | Valkey | Redis |
 |  | Dragonfly | Redis |

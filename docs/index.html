@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-6bfc2cc6.js";
+            window.path_to_searchindex_js = "searchindex-c923f60b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -178,7 +178,7 @@
 <p>tablex is a database client for macOS, Linux and Windows. It is written in Rust and built for speed: results travel from the driver to the grid as Apache Arrow, and the grid is virtualized, so it only draws the rows in view.</p>
 <p>These pages cover the main features of tablex. What each version added is in its <a href="https://github.com/tablex-org/tablex/releases">release notes</a>.</p>
 <h2 id="databases"><a class="header" href="#databases">Databases</a></h2>
-<p>tablex connects to 44 databases and services through 15 drivers. A database that speaks another one’s protocol uses that driver: <strong>New Connection</strong> has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.</p>
+<p>tablex connects to 46 databases and services through 17 drivers. A database that speaks another one’s protocol uses that driver: <strong>New Connection</strong> has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -223,6 +223,8 @@
 <tr><td></td><td>ScyllaDB</td><td>Cassandra</td></tr>
 <tr><td>Search</td><td>Elasticsearch</td><td>Elasticsearch</td></tr>
 <tr><td></td><td>OpenSearch</td><td>Elasticsearch</td></tr>
+<tr><td>Message queues</td><td>Apache Kafka</td><td>Kafka</td></tr>
+<tr><td></td><td>NATS</td><td>NATS</td></tr>
 <tr><td>Key-value</td><td>Redis (single server, Sentinel, Cluster)</td><td>Redis</td></tr>
 <tr><td></td><td>Valkey</td><td>Redis</td></tr>
 <tr><td></td><td>Dragonfly</td><td>Redis</td></tr>

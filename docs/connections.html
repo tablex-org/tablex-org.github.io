@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-6bfc2cc6.js";
+            window.path_to_searchindex_js = "searchindex-c923f60b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -264,6 +264,23 @@
 <li>The editor runs one SQL statement, or a console request such as <code>GET orders/_search</code> followed by its JSON body.</li>
 <li>Documents are edited by their <code>_id</code>.</li>
 </ul>
+<h3 id="apache-kafka"><a class="header" href="#apache-kafka">Apache Kafka</a></h3>
+<ul>
+<li><strong>Host</strong> takes one or more brokers, separated by commas. The port defaults to <code>9092</code>.</li>
+<li>Sign in with SASL PLAIN, SCRAM-SHA-256 or SCRAM-SHA-512, or with none. TLS can use your own CA and a client certificate.</li>
+<li>Through an SSH tunnel, every broker you list is forwarded. A broker that is not listed cannot be reached.</li>
+<li>The tree lists topics, consumer groups and brokers. A topic opens as a table of messages: <strong>FILTER</strong> keeps the ones that contain a text, and <strong>FROM</strong> chooses the partition and where to start (<code>NEWEST</code>, <code>OLDEST</code>, <code>OFFSET 100</code> or <code>TIMESTAMP '2026-01-01T00:00:00Z'</code>).</li>
+<li>The editor runs one command at a time, such as <code>CONSUME orders FROM OLDEST FILTER 'paid'</code>, <code>PRODUCE orders KEY '1' VALUE 'text'</code>, <code>LAG billing</code> or <code>DESCRIBE TOPIC orders</code>.</li>
+<li>Reading messages never moves the offsets of a consumer group. Deleting a topic or a group, and moving a group’s offsets, count as dangerous changes.</li>
+</ul>
+<h3 id="nats"><a class="header" href="#nats">NATS</a></h3>
+<ul>
+<li>The port defaults to <code>4222</code>. <strong>Other servers</strong> takes more servers of the same cluster.</li>
+<li>Sign in with a user and a password, a token, an NKey seed or a credentials file, or with none.</li>
+<li>The tree lists JetStream streams, key-value buckets and object stores, and the server itself.</li>
+<li>A stream shows its messages without leaving a consumer on the server. A bucket shows its keys, and a value can be edited and saved.</li>
+<li><strong>Subscribe</strong> follows subjects live. You can also publish a message, or send a request and see the reply.</li>
+</ul>
 <h3 id="sqlite"><a class="header" href="#sqlite">SQLite</a></h3>
 <p>SQLite has a <strong>File Path</strong> field instead of host, port and password. Type the path, or click the folder button (<strong>Choose a database file</strong>). SQLite has no <strong>TLS/SSL</strong> or <strong>Tunnel / Proxy</strong> tab.</p>
 <h3 id="paste-a-url"><a class="header" href="#paste-a-url">Paste a URL</a></h3>
@@ -284,6 +301,8 @@
 <tr><td>Trino</td><td><code>trino://</code></td></tr>
 <tr><td>Cassandra, ScyllaDB</td><td><code>cassandra://</code></td></tr>
 <tr><td>Elasticsearch, OpenSearch</td><td><code>elasticsearch://</code>, <code>opensearch://</code></td></tr>
+<tr><td>Apache Kafka</td><td><code>kafka://</code></td></tr>
+<tr><td>NATS</td><td><code>nats://</code></td></tr>
 </tbody>
 </table>
 </div>
