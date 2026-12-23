@@ -73,7 +73,7 @@ KeyDB's black lines do not read on the dark surface, so they are a neutral grey 
 darkened to `#F2C200`. Dragonfly's white does not read on the light one: it is filled with a lighter tone of the violet
 of its own site (`#5A3EE0`), `#7159EA`. Dragonfly's file is cropped to the mark (`0 0 88 88`), without the name beside it.
 
-`redshift.svg`, `elasticache.svg`, `memorydb.svg`, `polardb.svg` and `opengauss.svg` are original pictures drawn for
+`redshift.svg`, `dynamodb.svg`, `elasticache.svg`, `memorydb.svg`, `polardb.svg` and `opengauss.svg` are original pictures drawn for
 tablex, not the vendors' logos: AWS offers its service icons for architecture diagrams, openGauss asks for a written
 consent, and no logo file with a licence was found for PolarDB.
 

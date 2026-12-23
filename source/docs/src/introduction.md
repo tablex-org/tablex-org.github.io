@@ -54,6 +54,7 @@ tablex connects to 46 databases and services through 17 drivers. A database that
 |  | Valkey | Redis |
 |  | Dragonfly | Redis |
 |  | KeyDB | Redis |
+|  | Amazon DynamoDB | DynamoDB |
 |  | Amazon ElastiCache | Redis |
 |  | Amazon MemoryDB | Redis |
 
@@ -77,7 +78,7 @@ Each database has its own driver. Drivers are not part of the app download. You 
 
 - **macOS:** macOS 12 or later, on a Mac with Apple silicon (M1 and later) or an Intel processor. There is a download for each.
 - **Linux (preview):** x86_64 or aarch64, glibc 2.31 or newer (Debian 11, Ubuntu 20.04, RHEL 9 and later), a Wayland or X11 session, and a Vulkan or OpenGL driver.
-- **Windows (preview):** Windows 10 or 11 on x86_64.
+- **Windows (preview):** Windows 10 or 11 on x86_64, or Windows 11 on ARM (aarch64).
 
 The Linux and Windows builds are previews. They do not update themselves: tablex tells you about a new release and opens its page. See [Install and first launch](install.md).
 

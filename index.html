@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tablex — a fast, native, cross-platform database client built in Rust</title>
-<meta name="description" content="tablex is a fast, native, cross-platform database client built in Rust, for macOS, Linux and Windows. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch, Kafka, NATS and more in one app, with an AI assistant. Free and open source.">
+<meta name="description" content="tablex is a fast, native, cross-platform database client built in Rust, for macOS, Linux and Windows. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, DynamoDB, Elasticsearch, Kafka, NATS and more in one app, with an AI assistant. Free and open source.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f0f12">
 <script>
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="tablex">
 <meta property="og:title" content="tablex — a fast, native, cross-platform database client built in Rust">
-<meta property="og:description" content="A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch, Kafka, NATS and more, on macOS, Linux and Windows. Free and open source.">
+<meta property="og:description" content="A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, DynamoDB, Elasticsearch, Kafka, NATS and more, on macOS, Linux and Windows. Free and open source.">
 <link rel="canonical" href="https://tablex-org.github.io/">
 <meta property="og:url" content="https://tablex-org.github.io/">
 <meta property="og:image" content="https://tablex-org.github.io/assets/og.png?v=0.1.24">
@@ -33,7 +33,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "tablex",
-  "description": "A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch, Kafka, NATS and more in one app for macOS, Linux and Windows, with an AI assistant.",
+  "description": "A fast, native, cross-platform database client built in Rust: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, DynamoDB, Elasticsearch, Kafka, NATS and more in one app for macOS, Linux and Windows, with an AI assistant.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS 12 or later, Linux, Windows 10 or later",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -269,7 +269,7 @@
     <img src="assets/diagram.webp?v=0.1.24b" width="2240" height="1418" loading="lazy" decoding="async" data-caption="Diagrams of your tables" alt="A diagram of the tables of a database and their relations">
   </div>
   <div class="slide-bar" id="slide-bar" role="group" aria-label="Screenshots" hidden></div>
-  <h1><strong>tablex</strong> is a fast, native, cross-platform database client built in Rust. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, Elasticsearch, Kafka, NATS and more in one app for macOS, Linux and Windows, with an AI assistant built in.</h1>
+  <h1><strong>tablex</strong> is a fast, native, cross-platform database client built in Rust. PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, IBM Db2, Firebird, SQLite, DuckDB, ClickHouse, Trino, MongoDB, Redis, Cassandra, DynamoDB, Elasticsearch, Kafka, NATS and more in one app for macOS, Linux and Windows, with an AI assistant built in.</h1>
   <div class="find" id="find" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="find-box" type="search" role="combobox" aria-label="Search the supported databases" aria-expanded="false" aria-controls="find-options" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Is your database supported?">
@@ -365,7 +365,7 @@
 // "Is your database supported?": the databases New Connection lists in the app.
 (function () {
   // The release the list is of: change both together.
-  var version = "0.1.25";
+  var version = "0.1.26";
   // Name, the driver that opens it, its logo in assets/db, other names it is found by, its part of docs/connections.html.
   var list = [
     ["PostgreSQL", "PostgreSQL", "postgres", "pg, Amazon RDS, Google Cloud SQL", "postgresql-mysql-and-mariadb"],
@@ -382,6 +382,7 @@
     ["OpenSearch", "Elasticsearch", "opensearch", "", "elasticsearch-and-opensearch"],
     ["Apache Kafka", "Kafka", "kafka", "", "apache-kafka"],
     ["NATS", "NATS", "nats", "JetStream", "nats"],
+    ["Amazon DynamoDB", "DynamoDB", "dynamodb", "AWS, DynamoDB Local", "amazon-dynamodb"],
     ["Apache Cassandra", "Cassandra", "cassandra", "", "cassandra-and-scylladb"],
     ["ScyllaDB", "Cassandra", "scylladb", "", "cassandra-and-scylladb"],
     ["Trino", "Trino", "trino", "", "trino"],

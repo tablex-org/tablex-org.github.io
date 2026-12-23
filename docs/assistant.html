@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-c923f60b.js";
+            window.path_to_searchindex_js = "searchindex-56773f0a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-79bf3eb2.js"></script>
@@ -257,6 +257,35 @@
 <p>If you lower the level while a chat has history, the chat ends, because it may hold more than the new level allows.</p>
 <h3 id="conversations"><a class="header" href="#conversations">Conversations</a></h3>
 <p>tablex keeps finished conversations on your computer, in <code>tablex.db</code>, so <strong>History</strong> can reopen them. They can contain query results. To stop saving them, turn off <strong>Keep conversations on this computer</strong> in <strong>Settings → AI Assistant</strong>. That does not delete what is saved. To delete, click <strong>Delete all conversations</strong> in the same page, or <strong>Delete all for this connection…</strong> in <strong>History</strong>.</p>
+<h2 id="mention-tables-attach-files-get-charts"><a class="header" href="#mention-tables-attach-files-get-charts">Mention tables, attach files, get charts</a></h2>
+<ul>
+<li><strong>Tables</strong>: type <code>@</code> in the message box and pick a table. Its definition goes with the message, under the access level of the connection. Up to 8 tables per message.</li>
+<li><strong>Files and images</strong>: click the paperclip, paste, or drag them onto the panel. A message takes up to 5 text files (64 KB each, 128 KB together) and 4 images (PNG, JPEG, WebP or GIF, 5 MB each). The model has to accept images.</li>
+<li><strong>Charts</strong>: ask for a chart, and the assistant draws a bar, line, area, scatter or pie chart from the results it read.</li>
+</ul>
+<h2 id="skills"><a class="header" href="#skills">Skills</a></h2>
+<p>A skill is a small text file that tells the assistant how your database work is done: naming rules, how revenue is counted, the steps to take before adding an index. The assistant sees the names and descriptions of your skills and opens one when it fits your question. To choose one yourself, type <code>/</code> at the start of a message.</p>
+<ol>
+<li>Open <strong>Settings → AI Assistant</strong> and find <strong>Skills</strong>.</li>
+<li>Click <strong>New Skill</strong> and give it a name. tablex writes a template and opens it in your editor.</li>
+<li>Describe in one or two sentences when the skill applies, write the rules below it, and save the file.</li>
+</ol>
+<pre><code class="language-markdown">---
+name: revenue-rules
+description: How revenue is counted here, and which orders are left out of it.
+databases: [postgres]
+---
+
+- Count paid orders only. A refund counts in the month it was made.
+- Amounts are in cents: divide by 100.
+</code></pre>
+<ul>
+<li><code>name</code> takes lowercase letters, digits and <code>-</code>. <code>databases</code> is optional: with it, the skill is offered only on those connections.</li>
+<li>Each skill has a switch in <strong>Settings</strong>. A file that cannot be used is listed there with the reason.</li>
+<li>A new skill is offered in chats that start after it was saved. With <code>/</code>, it works in an open chat too.</li>
+<li>A skill is text only: tablex never runs anything from it. It cannot raise the access level or answer a confirmation.</li>
+<li>The text of a skill goes to your AI provider when it is used. Read a skill you got from someone else before you switch it on.</li>
+</ul>
 <h2 id="confirmations-before-changes"><a class="header" href="#confirmations-before-changes">Confirmations before changes</a></h2>
 <p>With <strong>Read and write</strong>, the assistant can propose a statement that changes data or structure. It never runs it by itself.</p>
 <ol>

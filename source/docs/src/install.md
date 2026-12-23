@@ -76,7 +76,7 @@ tablex keeps the key for your saved passwords in the system keyring (Secret Serv
 
 ## Windows (preview)
 
-tablex needs Windows 10 or 11 on x86_64. There are two downloads on the [latest release](https://github.com/tablex-org/tablex/releases/latest) page.
+tablex needs Windows 10 or 11 on x86_64, or Windows 11 on ARM. There are two downloads for each on the [latest release](https://github.com/tablex-org/tablex/releases/latest) page. On ARM, take the files with `aarch64` in the name instead of `x86_64`.
 
 ### Installer
 
