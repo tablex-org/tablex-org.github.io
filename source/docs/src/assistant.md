@@ -89,6 +89,37 @@ If you lower the level while a chat has history, the chat ends, because it may h
 
 tablex keeps finished conversations on your computer, in `tablex.db`, so **History** can reopen them. They can contain query results. To stop saving them, turn off **Keep conversations on this computer** in **Settings → AI Assistant**. That does not delete what is saved. To delete, click **Delete all conversations** in the same page, or **Delete all for this connection…** in **History**.
 
+## Mention tables, attach files, get charts
+
+- **Tables**: type `@` in the message box and pick a table. Its definition goes with the message, under the access level of the connection. Up to 8 tables per message.
+- **Files and images**: click the paperclip, paste, or drag them onto the panel. A message takes up to 5 text files (64 KB each, 128 KB together) and 4 images (PNG, JPEG, WebP or GIF, 5 MB each). The model has to accept images.
+- **Charts**: ask for a chart, and the assistant draws a bar, line, area, scatter or pie chart from the results it read.
+
+## Skills
+
+A skill is a small text file that tells the assistant how your database work is done: naming rules, how revenue is counted, the steps to take before adding an index. The assistant sees the names and descriptions of your skills and opens one when it fits your question. To choose one yourself, type `/` at the start of a message.
+
+1. Open **Settings → AI Assistant** and find **Skills**.
+2. Click **New Skill** and give it a name. tablex writes a template and opens it in your editor.
+3. Describe in one or two sentences when the skill applies, write the rules below it, and save the file.
+
+```markdown
+---
+name: revenue-rules
+description: How revenue is counted here, and which orders are left out of it.
+databases: [postgres]
+---
+
+- Count paid orders only. A refund counts in the month it was made.
+- Amounts are in cents: divide by 100.
+```
+
+- `name` takes lowercase letters, digits and `-`. `databases` is optional: with it, the skill is offered only on those connections.
+- Each skill has a switch in **Settings**. A file that cannot be used is listed there with the reason.
+- A new skill is offered in chats that start after it was saved. With `/`, it works in an open chat too.
+- A skill is text only: tablex never runs anything from it. It cannot raise the access level or answer a confirmation.
+- The text of a skill goes to your AI provider when it is used. Read a skill you got from someone else before you switch it on.
+
 ## Confirmations before changes
 
 With **Read and write**, the assistant can propose a statement that changes data or structure. It never runs it by itself.
