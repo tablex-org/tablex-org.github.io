@@ -6,7 +6,7 @@ These pages cover the main features of tablex. What each version added is in its
 
 ## Databases
 
-tablex connects to 46 databases and services through 17 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
+tablex connects to 48 databases and services through 19 drivers. A database that speaks another one's protocol uses that driver: **New Connection** has an entry for it, with its port, user and database filled in, and TLS turned on where the service takes only TLS connections.
 
 | Category | Database | Driver |
 |---|---|---|
@@ -30,6 +30,7 @@ tablex connects to 46 databases and services through 17 drivers. A database that
 |  | PolarDB for PostgreSQL | PostgreSQL |
 |  | openGauss | PostgreSQL |
 |  | Azure SQL Database | SQL Server |
+|  | Google Cloud Spanner | Spanner |
 | Analytics | ClickHouse | ClickHouse |
 |  | DuckDB | DuckDB |
 |  | Trino | Trino |

@@ -137,6 +137,19 @@ The user or role needs these permissions on the tables and on their indexes (`ta
 | Change data in the editor | `dynamodb:PartiQLInsert`, `dynamodb:PartiQLUpdate`, `dynamodb:PartiQLDelete` |
 | Drop a table | `dynamodb:DeleteTable` |
 
+### Google Cloud Spanner
+
+- A connection opens one database: fill in **Project ID**, **Instance ID** and **Database ID**. GoogleSQL and PostgreSQL databases both work, and tablex asks the database which one it is.
+- **Sign-in**:
+  - **Google Cloud login (gcloud)** uses the application default credentials. Sign in once with `gcloud auth application-default login`.
+  - **Service account key file** reads the JSON key you choose.
+- **Emulator host** is optional: `localhost:9020` for Google's Spanner emulator, which needs no sign-in. This is the emulator's REST port, not the gRPC one (`9010`).
+- Rows are edited by their primary key. Interleaved tables show their parent under **Keys**.
+- Each statement is saved on its own: there are no transactions over several statements.
+- If a change gets no answer, tablex says **Not confirmed** and does not run it again. Read the data before you repeat it.
+
+The account needs the role **Cloud Spanner Database Reader** to read, or **Cloud Spanner Database User** to change data and tables too. Spanner support is new and was tested with the emulator so far: please [report](https://github.com/tablex-org/tablex/issues) what does not work.
+
 ### SQLite
 
 SQLite has a **File Path** field instead of host, port and password. Type the path, or click the folder button (**Choose a database file**). SQLite has no **TLS/SSL** or **Tunnel / Proxy** tab.
@@ -160,6 +173,7 @@ Paste the URL into **URL**, then click the link button. These schemes are accept
 | Apache Kafka | `kafka://` |
 | NATS | `nats://` |
 | Amazon DynamoDB | `dynamodb://` |
+| Google Cloud Spanner | `spanner://project/instance/database` |
 
 If the scheme does not match the type you chose, tablex says so and shows the one it expects. For example: `postgresql://user:password@host:5432/database`.
 
